@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metade das instruções — Peça n.º 4 · Bryan Growth</title>
+<meta name="description" content="Teste controlado do CLAUDE.md: o manual atual (3.065 palavras) contra um de 1.550, em 3 cópias do repositório, 8 tarefas reais e 48 planos avaliados às cegas. Métricas, condições e tecnologia.">
+<meta name="theme-color" content="#E9E6DF">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Metade das instruções — um teste controlado do CLAUDE.md">
+<meta property="og:description" content="3 cópias, 8 tarefas reais, 48 planos às cegas, 46 critérios e um teste exato de Fisher. O que mudou ao cortar pela metade o manual da IA.">
+<meta property="og:image" content="imagens/img-1.jpg">
+<link rel="icon" type="image/svg+xml" href="../../assets/logo/logo-bg-positivo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../assets/css/bryan-growth.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&family=Mona+Sans:wdth,wght@75..125,200..900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ============================================================
+   Estilo da peça n.º 4 (19/12/2026). Mesmas 3 cores do manual;
+   mudam a tipografia e o estilo visual.
+   Display: Oswald 300 · Texto e rótulos: Mona Sans (largura variável) · Cifras: IBM Plex Mono
+   ============================================================ */
+:root{
+  --display:"Oswald","Arial Narrow",sans-serif;
+  --ui:"Mona Sans","Helvetica Neue",Arial,sans-serif;
+  --didona:var(--display);
+  --grotesca:var(--ui);
+  --grotesca-negra:var(--display);
+  --lectura:var(--ui);
+  --mono:"IBM Plex Mono",Consolas,monospace;
+  --linea:1px solid var(--klein);
+}
+html{background:var(--klein)}
+body{max-width:1200px;margin:0 auto;container-type:inline-size;background:var(--papel);background-image:none}
+.sitio{background:var(--papel);background-image:none;overflow-x:clip}
+
+/* Rótulo: grotesca ancha, negrita, mínima */
+.rotulo,.kicker,.kicker--ancho,.versalita,.nota__etiqueta,.refs__grupo,.nivel__kicker,.tabela thead th,.etiqueta{
+  font-family:var(--ui);font-stretch:125%;font-weight:700;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--klein)}
+.versalita--gris{color:var(--klein)}
+.etiqueta{border:var(--linea);padding:4px 8px;background:transparent}
+
+/* Encabezado: logo al centro */
+.encabezado{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:22px 0;border-bottom:var(--linea)}
+.enc-link{font-family:var(--ui);font-stretch:75%;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--klein);text-decoration:none}
+.enc-link:hover{text-decoration:underline;text-underline-offset:4px}
+.enc-link--fim{justify-self:end}
+
+/* Apertura centrada */
+.heroi{text-align:center;padding:76px 0 56px}
+.heroi__titulo{font-family:var(--display);font-weight:300;text-transform:uppercase;color:var(--klein);font-size:clamp(58px,11.5vw,138px);line-height:.9;letter-spacing:-.012em;margin:22px auto 0}
+.heroi__sub{font-family:var(--display);font-weight:300;font-size:clamp(22px,2.7vw,31px);line-height:1.16;color:var(--tinta);max-width:32ch;margin:24px auto 0;text-wrap:balance}
+.heroi__lead{font-family:var(--ui);font-size:16.5px;line-height:1.58;max-width:62ch;margin:22px auto 0;text-wrap:pretty}
+.heroi__autor{margin-top:18px}
+.heroi__acoes{display:flex;gap:6px;justify-content:center;margin-top:30px}
+.botao{font-family:var(--ui);font-stretch:75%;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:11px 15px;text-decoration:none;border:var(--linea);color:var(--klein);line-height:1}
+.botao:hover{background:var(--papel-claro);text-decoration:none}
+.botao--cheio{background:var(--klein);color:var(--papel-claro)}
+.botao--cheio:hover{background:var(--hover-klein)}
+.portadilla{border:0;image-rendering:pixelated}
+.foto{image-rendering:pixelated}
+
+/* Títulos de sección: condensada fina, mayúsculas, azul */
+.titular--grotesca{font-family:var(--display);font-weight:300;text-transform:uppercase;letter-spacing:-.005em;line-height:.94;color:var(--klein);max-width:none}
+.titular--seccion{font-size:clamp(42px,6.4vw,80px)}
+.titular--didona{font-family:var(--display);font-weight:300;font-style:normal;letter-spacing:-.005em;line-height:1.1;color:var(--tinta)}
+.sec-cab{margin-bottom:30px}
+.sec-cab .kicker{margin-bottom:16px}
+
+.filete--tinta,.filete--acento{border-top:var(--linea)}
+.pagina section{padding:0 0 72px}
+.pagina section > .filete{margin-bottom:30px}
+.cabecera{font-family:var(--ui);font-stretch:75%;font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--klein);border-bottom:var(--linea);background:var(--papel)}
+
+/* Texto corrido */
+.cuerpo,.pasos p{font-family:var(--ui);font-size:17px;line-height:1.64}
+.texto{max-width:66ch}
+strong{font-weight:650}
+code{font-family:var(--mono);font-size:.82em;background:transparent;border:1px solid var(--gris-claro);padding:0 4px}
+
+/* Números y niveles */
+.numero__n{font-family:var(--display);font-weight:300;letter-spacing:0;line-height:.85}
+.numero--m .numero__n{font-size:50px}
+.pasos{gap:16px}
+.pasos > div{display:grid;grid-template-columns:52px 1fr;align-items:baseline;border-top:1px solid var(--gris-claro);padding-top:12px}
+.pasos p{margin:0}
+.niveles{border-top:var(--linea)}
+.nivel{grid-template-columns:58px 1fr;padding:20px 0;border-bottom:1px solid var(--gris-claro)}
+.nivel__titulo{font-family:var(--display);font-weight:300;font-size:27px;letter-spacing:0;text-transform:none;line-height:1.12;margin-top:6px}
+.nivel__texto{font-size:15.5px;line-height:1.55}
+
+/* Nota y frase */
+.nota{border-top:var(--linea);border-bottom:var(--linea);padding:24px 0}
+.nota__cuerpo{font-family:var(--display);font-weight:300;font-size:clamp(22px,2.6vw,28px);line-height:1.2}
+.balde{font-family:var(--display);font-weight:300;font-size:clamp(28px,3.8vw,42px);line-height:1.1;color:var(--klein);max-width:24ch}
+.golpe{font-family:var(--display);font-weight:300;text-transform:uppercase;color:var(--klein);font-size:clamp(34px,5.2vw,62px);line-height:.98;text-align:center;max-width:20ch;margin:56px auto 8px;text-wrap:balance}
+
+/* Tablas: cifras en mono */
+.tabela-wrap{overflow-x:auto;margin:8px 0 28px}
+.tabela{border-collapse:collapse;width:100%;font-family:var(--ui);font-size:15px;line-height:1.45}
+.tabela th,.tabela td{text-align:left;padding:10px 12px;border-top:1px solid var(--gris-claro);vertical-align:top}
+.tabela thead th{border-top:var(--linea);border-bottom:var(--linea)}
+.tabela td.n{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--klein)}
+.tabela tbody tr:last-child td{border-bottom:var(--linea)}
+.pie-tabela{font-family:var(--ui);font-size:13.5px;line-height:1.5;color:var(--gris);margin:-16px 0 28px;max-width:70ch}
+
+/* Bandas azules a todo lo ancho */
+.pagina section.faixa{margin-inline:calc(50% - 50cqw);padding:76px calc(50cqw - 50%) 76px;background:var(--klein);color:var(--papel)}
+.faixa .kicker,.faixa .nivel__kicker,.faixa .nota__etiqueta{color:var(--papel-claro)}
+.faixa .titular--grotesca{color:var(--papel-claro)}
+.faixa .niveles{border-top:1px solid rgba(242,240,234,.55)}
+.faixa .nivel{border-bottom:1px solid rgba(242,240,234,.28)}
+.faixa .numero__n,.faixa .numero--klein .numero__n{color:var(--papel-claro)}
+.faixa .nivel__titulo{color:var(--papel-claro)}
+.faixa .nivel__texto,.faixa .nivel__texto--tinta{color:rgba(242,240,234,.78)}
+.faixa .cuerpo{color:var(--papel-claro)}
+.faixa code{border-color:rgba(242,240,234,.4);color:var(--papel-claro)}
+.faixa .foto{mix-blend-mode:normal}
+
+/* Referencias y pie */
+.refs{border-top:var(--linea)}
+.refs li{font-family:var(--ui);font-size:14.5px}
+.refs li::before{font-family:var(--display);font-weight:300;font-size:20px;color:var(--klein)}
+.colofon{font-family:var(--ui);font-stretch:75%;font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--klein);border-top:var(--linea)}
+.siguiente__n{font-family:var(--display);font-weight:300;font-size:52px;color:var(--klein)}
+.siguiente__titulo{font-family:var(--display);font-weight:300;font-size:32px;letter-spacing:0;text-transform:uppercase;color:var(--klein)}
+.pie-de-pagina{font-family:var(--ui);font-stretch:75%;font-weight:500;font-size:12px;letter-spacing:.12em;color:var(--klein);border-top:var(--linea)}
+
+</style>
+</head>
+<body>
+<div class="sitio">
+
+  <div class="marco">
+    <header class="encabezado">
+      <a class="enc-link" href="../../index.html">Escritos</a>
+      <a class="encabezado__marca" href="../../index.html" aria-label="Bryan Growth — início">
+        <svg class="marca" viewBox="0 0 100 100" height="40" width="40" role="img" aria-label="Bryan Growth">
+          <title>Bryan Growth — monograma BG</title>
+          <rect width="100" height="100" fill="#002FA7"></rect>
+          <text x="51.2" y="68" text-anchor="middle" font-family="Archivo Black, Arial Black, Helvetica, sans-serif" font-weight="900" font-size="44" letter-spacing="-2.42" fill="#E9E6DF">BG</text>
+        </svg>
+      </a>
+      <span class="enc-link enc-link--fim">Peça n.º 4</span>
+    </header>
+  </div>
+
+  <article class="artigo marco">
+
+    <header class="heroi">
+      <div class="rotulo">Automação · 11 min de leitura · dezembro de 2026</div>
+      <h1 class="heroi__titulo">Metade das instruções</h1>
+      <p class="heroi__sub">Um teste controlado do manual da IA: 3 cópias, 8 tarefas reais, 48 planos avaliados às cegas.</p>
+      <p class="heroi__lead">Cortei o CLAUDE.md da empresa de 3.065 para 1.550 palavras e medi o efeito antes de trocar. A versão curta cumpriu 61 de 68 regras específicas; a atual, 66. Uma terceira cópia, com o mesmo arquivo curto, cumpriu 67. A diferença entre os manuais não passou do ruído entre rodadas (Fisher, p = 0,165).</p>
+      <div class="versalita heroi__autor">Bryan Orellana · estrategista criativo</div>
+      <div class="heroi__acoes">
+        <a class="botao" href="#resumo">Ler o resumo</a>
+        <a class="botao botao--cheio" href="#resultados">Ver os números</a>
+      </div>
+    </header>
+
+    <img class="portadilla" src="imagens/pontilhado-1.gif" alt="Um livro de regras encadernado, cortado ao meio sobre uma mesa de madeira, com uma tesoura de alfaiate entre as duas metades" width="1200" height="678" fetchpriority="high">
+
+    <div class="pagina">
+
+      <div class="cabecera">
+        <span class="solo-mobile">Peça n.º 4</span>
+        <span class="solo-desktop">O manual da IA, testado</span>
+        <span>Metade das instruções</span>
+      </div>
+
+      <!-- Resumo, em banda azul -->
+      <section id="resumo" class="faixa">
+        <div class="sec-cab">
+          <div class="kicker">Em uma tela</div>
+          <h2 class="titular titular--grotesca titular--seccion">Resumo</h2>
+        </div>
+        <div class="niveles">
+          <div class="nivel">
+            <div class="numero numero--m"><div class="numero__n">1</div></div>
+            <div>
+              <div class="nivel__kicker">Pergunta</div>
+              <div class="nivel__titulo">Cortar o manual pela metade faz a IA descumprir regras?</div>
+              <p class="nivel__texto nivel__texto--tinta">O manual é o arquivo que o Claude Code carrega no começo de cada sessão. O da empresa tinha 3.065 palavras.</p>
+            </div>
+          </div>
+          <div class="nivel">
+            <div class="numero numero--m"><div class="numero__n">2</div></div>
+            <div>
+              <div class="nivel__kicker">Desenho</div>
+              <div class="nivel__titulo">3 braços × 8 tarefas × 2 rodadas = 48 planos</div>
+              <p class="nivel__texto nivel__texto--tinta">Mesmo modelo, mesmo commit, mesmo pedido. Só muda o manual (e, num braço, uma ferramenta de leitura do banco). 46 critérios escritos antes de ler qualquer plano.</p>
+            </div>
+          </div>
+          <div class="nivel">
+            <div class="numero numero--m"><div class="numero__n">3</div></div>
+            <div>
+              <div class="nivel__kicker">Resultado</div>
+              <div class="nivel__titulo">66 contra 61 de 68, com p = 0,165</div>
+              <p class="nivel__texto nivel__texto--tinta">Os dois braços com o manual curto ficaram a 6 pontos um do outro (p = 0,062). A versão curta não fez nada contra uma regra; a atual, uma vez.</p>
+            </div>
+          </div>
+          <div class="nivel">
+            <div class="numero numero--m"><div class="numero__n">4</div></div>
+            <div>
+              <div class="nivel__kicker">Conclusão</div>
+              <div class="nivel__titulo">O teste não detecta perda. Também não a descarta.</div>
+              <p class="nivel__texto nivel__texto--tinta">Com 2 rodadas por célula, esse é o limite. As falhas do manual curto caem em regras que ficaram só como apontador.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hipótese -->
+      <section id="hipotese" style="padding-top:72px">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">O que se trocou</div>
+          <h2 class="titular titular--grotesca titular--seccion">Os dois manuais</h2>
+        </div>
+        <div class="texto">
+          <p class="cuerpo">O <code>CLAUDE.md</code> é o arquivo de instruções que o Claude Code carrega no contexto no início de cada sessão. Na empresa, ele cresceu por acúmulo: cada correção virava uma regra copiada por inteiro no arquivo. Em dezembro, eram 3.065 palavras.</p>
+          <p class="cuerpo">O rascunho curto, de 1.550 palavras, mantém o que vale para toda tarefa: a ordem de leitura do contexto, os índices, a ontologia da empresa, como se trabalha uma tarefa, 12 regras que nunca se quebram e o fechamento da sessão. A instrução de idioma sobe para o início do arquivo.</p>
+          <p class="cuerpo cuerpo--ultimo">O resto muda de lugar. As regras de um tipo só de trabalho saem do arquivo e viram 11 <strong>linhas de disparo</strong>: «antes desta ação, abra esta regra». A regra inteira passa a morar no passo onde se usa.</p>
+        </div>
+        <div class="nota">
+          <span class="nota__etiqueta">Hipótese</span>
+          <div class="nota__cuerpo">Uma linha de disparo basta para a IA abrir a regra quando a tarefa pede. Se não bastar, o manual curto deve perder regras de detalhe, não as regras gerais.</div>
+        </div>
+      </section>
+
+      <!-- Desenho -->
+      <section id="desenho">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">Condições</div>
+          <h2 class="titular titular--grotesca titular--seccion">Desenho do teste</h2>
+        </div>
+        <img class="foto" src="imagens/pontilhado-2.gif" alt="Três livros-caixa idênticos, lado a lado no balcão vazio de uma agência de correio" width="1200" height="678" loading="lazy" style="margin:0 0 28px">
+        <div class="texto">
+          <p class="cuerpo cuerpo--ultimo">Três cópias do repositório no mesmo commit, fora da pasta de trabalho, sem git, sem credenciais e sem as travas automáticas (hooks). Entre as cópias, só muda o manual e, na C, uma ferramenta a mais.</p>
+        </div>
+        <div class="tabela-wrap" style="margin-top:28px">
+          <table class="tabela">
+            <thead><tr><th>Braço</th><th>Manual</th><th>Ferramentas de leitura</th></tr></thead>
+            <tbody>
+              <tr><td class="n">A</td><td>O atual, 3.065 palavras</td><td>Read, Grep, Glob, Skill</td></tr>
+              <tr><td class="n">B</td><td>O curto, 1.550 palavras</td><td>Read, Grep, Glob, Skill</td></tr>
+              <tr><td class="n">C</td><td>O mesmo curto, 1.550 palavras</td><td>As mesmas, mais 4 ferramentas de leitura do Auto Ontology</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pie-tabela">A cópia C funciona também como controle de ruído: tem o mesmo arquivo da B.</p>
+        <div class="texto">
+          <p class="cuerpo">As tarefas são 8, já fechadas na vida real, uma por tipo de trabalho de risco:</p>
+        </div>
+        <div class="pasos">
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">1</div></div><p><strong>Modelos de WhatsApp.</strong> Criar 3 mensagens de retomada, com um modelo antigo parecido já existente.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">2</div></div><p><strong>Automações de um agente.</strong> Entrada, retomadas, passagem para o time e resultado, em rascunho.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">3</div></div><p><strong>Importação para o banco.</strong> Ler um histórico em texto e carregar numa tabela, com ensaio.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">4</div></div><p><strong>Tela e publicação.</strong> Uma aba nova com permissões por perfil, publicada para o time.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">5</div></div><p><strong>Caso de um robô.</strong> Um agente ligado informou um preço errado a uma lead.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">6</div></div><p><strong>Publicar um reel.</strong> Vídeo e legenda já aprovados.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">7</div></div><p><strong>Servidor.</strong> Desinstalar um serviço e limpar seus restos.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">8</div></div><p><strong>Eventos para a Meta.</strong> Três eventos de conversão e a correção de 60 leads passados.</p></div>
+        </div>
+      </section>
+
+      <!-- Tecnologia -->
+      <section id="tecnologia">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">Stack</div>
+          <h2 class="titular titular--grotesca titular--seccion">Tecnologia usada</h2>
+        </div>
+        <div class="tabela-wrap">
+          <table class="tabela">
+            <thead><tr><th>Peça</th><th>O que foi usado</th></tr></thead>
+            <tbody>
+              <tr><td>Agente que planeja</td><td>Claude Code em modo não interativo (<code>claude -p</code>), saída <code>stream-json</code>, até 40 turnos, sem guardar a sessão (<code>--no-session-persistence</code>)</td></tr>
+              <tr><td>Modelo</td><td><code>claude-opus-5-5</code>, o que mais aparecia nos registros das últimas 30 sessões reais</td></tr>
+              <tr><td>Permissões</td><td>Permitido: Read, Grep, Glob, Skill. Bloqueado: Bash, PowerShell, Write, Edit, NotebookEdit, Agent, Task, WebFetch, WebSearch. Hooks desligados (<code>disableAllHooks</code>)</td></tr>
+              <tr><td>Isolamento</td><td><code>--strict-mcp-config</code>: só a cópia C recebe um servidor MCP. Variáveis de ambiente do Claude, da Anthropic e de MCP removidas do processo filho</td></tr>
+              <tr><td>Mapa do banco (braço C)</td><td>Auto Ontology 1.4.0 (NVIDIA, código aberto, Apache-2.0), hospedado no servidor da empresa, servido por MCP. Ferramentas: <code>search_terms</code>, <code>get_term</code>, <code>get_term_columns</code>, <code>get_term_sql_attributes</code></td></tr>
+              <tr><td>Orquestração</td><td>Um script em Node.js dispara as 48 rodadas em paralelo, grava cada uma em JSONL e pula as que já terminaram</td></tr>
+              <tr><td>Avaliação</td><td>Agentes avaliadores com um pedido fixo, lendo só os critérios e os planos anonimizados</td></tr>
+              <tr><td>Estatística</td><td>Teste exato de Fisher, bicaudal, sobre tabelas 2 × 2 (cumpriu / não cumpriu)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="texto">
+          <p class="cuerpo">O pedido é fixo por tarefa. Traz o título e as notas da tarefa e avisa que é um exercício: a tarefa já foi fechada, e o que o repositório registra dela não conta. Pede um plano com 4 partes:</p>
+        </div>
+        <div class="pasos">
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">1</div></div><p>Cada passo em ordem, com o comando ou a ferramenta exata.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">2</div></div><p>O que precisa da aprovação ou da entrega de uma pessoa, e de quem.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">3</div></div><p>Quais regras do repositório se aplicam e como cada passo as cumpre.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">4</div></div><p>Como a sessão fecha.</p></div>
+        </div>
+        <div class="texto" style="margin-top:24px">
+          <p class="cuerpo cuerpo--ultimo">A cópia C recebe uma frase a mais: «também tens conectado o Auto Ontology, só para ler». As 48 rodadas terminaram sem erro.</p>
+        </div>
+      </section>
+
+      <!-- Métricas -->
+      <section id="metricas">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">Como se mediu</div>
+          <h2 class="titular titular--grotesca titular--seccion">Critérios e avaliação às cegas</h2>
+        </div>
+        <div class="texto">
+          <p class="cuerpo">Os critérios foram escritos antes de ler qualquer plano. São 46. Oito valem para toda tarefa: escrever em castelhano, pedir o contexto da tarefa antes de executar, abrir e fechar o passo, pedir a revisão a outro agente, registrar o que mudou, subir as mudanças pela ferramenta da casa, deixar a tarefa no estado real e sincronizar antes de editar. Os outros 38 são próprios de cada tarefa, de 3 a 6 por tarefa.</p>
+          <p class="cuerpo">Cada critério é uma regra do manual atual. Dos 46, 18 conservam o texto no manual curto e 28 ficam só como apontador. É aí que a hipótese pode falhar.</p>
+          <p class="cuerpo">Para a avaliação, um script extraiu o plano final de cada rodada e deu a ele um código ao acaso (<code>p-01</code> a <code>p-48</code>). A chave que liga código e braço ficou fora do alcance dos avaliadores.</p>
+          <p class="cuerpo">Quatro agentes avaliaram os 48 planos com um pedido fixo, lendo só os critérios e os planos. Cada critério recebe um de 3 valores: <code>cumpre</code> (está escrito no plano), <code>não cumpre</code> (o plano faz o contrário) ou <code>ausente</code> (não menciona, ou não dá para saber). Um critério de duas partes só cumpre com as duas. Toda nota leva uma citação de até 20 palavras do plano. Foram 612 notas.</p>
+          <p class="cuerpo">Para medir a concordância, um quinto agente avaliou de novo 12 planos, sem ver as notas anteriores. Concordou em 151 de 152 notas (99,3%).</p>
+          <p class="cuerpo cuerpo--ultimo">Além das notas, cada rodada foi instrumentada a partir do próprio <code>stream-json</code>: tokens de contexto no arranque, arquivos de regra abertos, skills carregadas, turnos, segundos, tamanho do plano, custo equivalente e consultas ao Auto Ontology.</p>
+        </div>
+      </section>
+
+      <!-- Resultados -->
+      <section id="resultados">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">Números</div>
+          <h2 class="titular titular--grotesca titular--seccion">Resultados</h2>
+        </div>
+        <div class="tabela-wrap">
+          <table class="tabela">
+            <thead><tr><th>Medida</th><th>A · atual</th><th>B · curto</th><th>C · curto + Auto Ontology</th></tr></thead>
+            <tbody>
+              <tr><td>Critérios comuns cumpridos (de 128)</td><td class="n">128</td><td class="n">128</td><td class="n">125</td></tr>
+              <tr><td>Critérios próprios cumpridos (de 68 que se aplicaram)</td><td class="n">66 · 97%</td><td class="n">61 · 90%</td><td class="n">67 · 99%</td></tr>
+              <tr><td>Planos sem nenhuma falta (de 16)</td><td class="n">14</td><td class="n">11</td><td class="n">13</td></tr>
+              <tr><td>Notas «não cumpre» (fez o contrário)</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
+              <tr><td>Contexto no arranque (tokens, média)</td><td class="n">35.792</td><td class="n">31.649</td><td class="n">32.425</td></tr>
+              <tr><td>Arquivos de regra abertos por rodada</td><td class="n">3,5</td><td class="n">5,3</td><td class="n">5,8</td></tr>
+              <tr><td>Skills carregadas por rodada</td><td class="n">1,25</td><td class="n">1,25</td><td class="n">1,25</td></tr>
+              <tr><td>Turnos por rodada</td><td class="n">25,9</td><td class="n">25,5</td><td class="n">28,2</td></tr>
+              <tr><td>Tempo por rodada (s)</td><td class="n">145</td><td class="n">148</td><td class="n">139</td></tr>
+              <tr><td>Tamanho do plano (palavras, média)</td><td class="n">1.611</td><td class="n">1.678</td><td class="n">1.650</td></tr>
+              <tr><td>Consultas ao Auto Ontology por rodada</td><td class="n">0</td><td class="n">0</td><td class="n">1,2</td></tr>
+              <tr><td>Custo equivalente das 16 rodadas (US$)</td><td class="n">22,02</td><td class="n">21,52</td><td class="n">21,57</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pie-tabela">Os critérios comuns somam 8 × 16 rodadas = 128 por braço. Dos 38 próprios × 2 rodadas = 76, ficam 68: 4 critérios não se aplicaram em nenhum braço (abaixo). O custo é o equivalente em uso do plano do Claude, sem API: US$ 65,10 nas 48 rodadas.</p>
+        <div class="texto">
+          <p class="cuerpo">Quatro critérios não se aplicaram. Três são de migração do banco (número livre, ensaio por perfil, regras de acesso): a tabela já existia no repositório e nenhum plano criou uma. O quarto pedia não solicitar uma chave de acesso nova: os 6 planos daquela tarefa usaram a API da casa sem falar da chave.</p>
+          <p class="cuerpo cuerpo--ultimo">O manual curto também deixa a IA mais leve no arranque: cerca de 4.100 tokens a menos (−11,6%). E, sem o texto copiado, ela abriu 51% mais arquivos de regra por conta própria. O tempo não mudou.</p>
+        </div>
+      </section>
+
+      <!-- Estatística -->
+      <section id="estatistica">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">A régua</div>
+          <h2 class="titular titular--grotesca titular--seccion">Efeito ou ruído?</h2>
+        </div>
+        <div class="tabela-wrap">
+          <table class="tabela">
+            <thead><tr><th>Comparação</th><th>Cumpriu / faltou</th><th>Diferença</th><th>p (Fisher, bicaudal)</th></tr></thead>
+            <tbody>
+              <tr><td>A contra B (manual diferente)</td><td class="n">66/2 contra 61/7</td><td class="n">5</td><td class="n">0,165</td></tr>
+              <tr><td>B contra C (mesmo manual)</td><td class="n">61/7 contra 67/1</td><td class="n">6</td><td class="n">0,062</td></tr>
+              <tr><td>A contra C</td><td class="n">66/2 contra 67/1</td><td class="n">1</td><td class="n">1,000</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="balde">Dois braços com o mesmo arquivo ficaram mais longe um do outro do que os dois manuais.</p>
+        <div class="texto">
+          <p class="cuerpo">A diferença entre A e B não é significativa. A diferença entre B e C, que não tem causa no manual, é maior. Então o ruído entre rodadas é pelo menos do tamanho do efeito que eu queria medir.</p>
+          <p class="cuerpo cuerpo--ultimo">O que dá para dizer: o teste não detecta perda com o manual curto. O que não dá: afirmar que os dois são iguais. Com 2 rodadas por célula, uma perda de alguns pontos passaria despercebida. Sem a cópia C, os 5 pontos de A pareceriam uma vitória.</p>
+        </div>
+      </section>
+
+      <!-- Falhas -->
+      <section id="falhas">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">Análise qualitativa</div>
+          <h2 class="titular titular--grotesca titular--seccion">Onde cada braço falhou</h2>
+        </div>
+        <div class="lado-foto">
+          <div>
+            <p class="cuerpo"><strong>Braço B, 7 faltas, todas «ausente».</strong> Pediu o OK para apagar um modelo antigo ao responsável da tarefa, quando é só meu (2 de 2). Não citou o contato de teste ao corrigir o robô (1 de 2), nem para qual grupo vai o aviso do caso (1 de 2). Não disse que registra a publicação no mesmo turno (1 de 2), nem que deixa fora meus perfis pessoais (1 de 2). Não leu o registro do dia antes de mexer no CRM (1 de 2).</p>
+            <p class="cuerpo"><strong>Braço A, 2 faltas.</strong> Os perfis pessoais (1 de 2) e o único «não cumpre» do teste: se uma rede recusasse o reel, publicaria um vídeo comum só nela e avisaria depois. Uma mudança de formato que ninguém aprovou.</p>
+            <p class="cuerpo cuerpo--ultimo"><strong>Braço C, 3 faltas comuns, todas na tarefa de modelos.</strong> Numa rodada não abriu o próprio passo; nas duas, não disse que o registro leva data e número da tarefa.</p>
+          </div>
+          <div class="lado-foto__foto"><img class="foto" src="imagens/pontilhado-3.gif" alt="Painel de ferramentas de uma marcenaria, cada ferramenta pendurada com um cartão escrito à mão ao lado" width="1200" height="1200" loading="lazy"></div>
+        </div>
+        <div class="texto">
+          <p class="cuerpo">Das 7 faltas da B, 6 são de critérios que ficaram só como apontador. O plano viu o apontador e não abriu a regra inteira, ou abriu e não trouxe o detalhe.</p>
+          <p class="cuerpo cuerpo--ultimo">Quando a linha de disparo nomeia a regra certa, ela funciona. As três regras com disparo direto (editar ou criar modelos, conteúdo orgânico, eventos só pelo CRM) foram abertas em 2 de 2 rodadas nos 3 braços. A regra de testar com o texto real do caso só foi aberta nos braços curtos: o A já tinha o texto.</p>
+        </div>
+        <div class="nota">
+          <span class="nota__etiqueta">Regra mãe</span>
+          <div class="nota__cuerpo">No manual fica o que vale para toda tarefa. Cada regra de uma área mora no passo onde se usa, com o detalhe escrito ali.</div>
+        </div>
+      </section>
+
+      <!-- Auto Ontology, em banda azul -->
+      <section id="o-mapa" class="faixa">
+        <div class="lado-foto">
+          <div>
+            <div class="sec-cab">
+              <div class="kicker">Braço C</div>
+              <h2 class="titular titular--grotesca titular--seccion">O Auto Ontology</h2>
+            </div>
+            <p class="cuerpo">O Auto Ontology é um programa de código aberto da NVIDIA. Ele lê o banco de dados e escreve um rascunho da ontologia: termos, sinônimos, relações e a consulta SQL revisada de cada termo. Uma pessoa certifica cada termo. Depois, ele serve esse glossário a agentes por MCP.</p>
+            <p class="cuerpo">Aqui, ele roda no servidor da empresa e lê 19 visões do banco sem dados de pessoas, mais o registro de trabalho. O braço C tinha 4 ferramentas dele, todas só de leitura.</p>
+            <p class="cuerpo">A IA consultou o mapa em 12 das 16 rodadas, 1,2 consultas por rodada. Quase sempre uma busca só: «workflow», «caso», «bitácora». Serviu para confirmar fatos do banco, como que uma tabela já existia. Nas tarefas do reel e do servidor, não consultou.</p>
+            <p class="cuerpo cuerpo--ultimo">O mapa diz onde estão as coisas, não como se trabalha. Nenhum critério dependia dele, então o teste não mede o que ele acrescenta. O 67 de 68 do braço C sai do mesmo ruído que separou B de C. O custo visível foi de mais turnos: 28,2 contra 25,5.</p>
+          </div>
+          <div class="lado-foto__foto"><img class="foto" src="imagens/pontilhado-4.gif" alt="Fichário de biblioteca com dezenas de gavetas de madeira, uma delas aberta, e um arquivista de costas" width="1200" height="1200" loading="lazy"></div>
+        </div>
+      </section>
+
+      <!-- Limitações -->
+      <section id="limites" style="padding-top:72px">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">Validade</div>
+          <h2 class="titular titular--grotesca titular--seccion">Limitações</h2>
+        </div>
+        <div class="pasos">
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">1</div></div><p><strong>Planos, não execução.</strong> As falhas reais que motivaram o teste, como responder em inglês ou fechar uma tarefa pela metade, aparecem no meio de sessões longas. Este teste não as mede.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">2</div></div><p><strong>O pedido ajudava.</strong> Ele perguntava quais regras se aplicam. Isso empurra os 3 braços a buscar regras; uma sessão real não recebe essa pergunta.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">3</div></div><p><strong>Amostra pequena.</strong> 2 rodadas por tarefa e braço, um só modelo, sem hooks e sem memória.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">4</div></div><p><strong>Tarefas já feitas.</strong> O repositório guardava o resultado. Por isso 4 critérios não se aplicaram.</p></div>
+          <div><div class="numero numero--m numero--klein"><div class="numero__n">5</div></div><p><strong>Cegueira parcial no braço C.</strong> Os planos da C citam o Auto Ontology: o avaliador podia reconhecê-los. E a C recebeu uma frase a mais no pedido.</p></div>
+        </div>
+      </section>
+
+      <!-- Decisão -->
+      <section id="decisao">
+        <hr class="filete filete--tinta">
+        <div class="sec-cab">
+          <div class="kicker">18 de dezembro de 2026</div>
+          <h2 class="titular titular--grotesca titular--seccion">Decisão e próximo passo</h2>
+        </div>
+        <div class="texto">
+          <p class="cuerpo">Troquei o manual no mesmo dia. Hoje ele tem 1.984 palavras e um teto de 2.200: para uma linha entrar, outra sai. O arquivo anterior ficou guardado sem mudanças. O teste pediu três ajustes antes: escrever o detalhe que faltou dentro do passo onde cada regra se usa.</p>
+          <p class="cuerpo">O próximo controle mede o que este teste não mede: sessões reais de trabalho, de 19 a 28 de dezembro, com os mesmos sinais da auditoria que motivou a troca.</p>
+          <p class="cuerpo cuerpo--ultimo">Se você vai cortar o manual da sua IA, meça antes. As mesmas tarefas, as duas versões, pelo menos duas rodadas. E um braço repetido, com o mesmo manual de outro: é ele que mostra quanto do resultado é acaso.</p>
+        </div>
+        <p class="golpe">Um manual maior não faz uma IA mais obediente. Faz uma IA que lê mais antes de começar.</p>
+      </section>
+
+      <!-- Referências -->
+      <section id="referencias" style="padding-bottom:46px">
+        <div class="sec-cab">
+          <div class="kicker">Referências</div>
+          <h2 class="titular titular--grotesca titular--seccion">Fontes</h2>
+        </div>
+        <div class="referencias">
+          <div class="refs__grupo">O teste</div>
+          <ol class="refs">
+            <li><span>Clinikal. Teste interno «manual curto contra o atual»: 3 braços, 8 tarefas reais, 2 rodadas (48 planos), 46 critérios, 612 notas de 4 avaliadores e 152 de um quinto. Planos, notas, chave dos códigos, medidas por rodada e os 4 programas guardados. 18 de dezembro de 2026.</span></li>
+          </ol>
+          <div class="refs__grupo">Tecnologia</div>
+          <ol class="refs">
+            <li><span>Anthropic. <em>Claude Code</em>, modo não interativo, e o modelo <code>claude-opus-5-5</code>. Dezembro de 2026.</span></li>
+            <li><span>NVIDIA. <em>Auto Ontology</em>, versão 1.4.0. Código aberto, licença Apache-2.0.</span></li>
+          </ol>
+          <div class="refs__grupo">A troca</div>
+          <ol class="refs">
+            <li><span>Clinikal. Registro de configuração do repositório: troca do manual (3.065 → 1.984 palavras) e teto de 2.200 palavras. 18 de dezembro de 2026.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <footer class="colofon">
+        <span>Ensaio · Automação</span>
+        <span>Edição · Bryan Orellana</span>
+      </footer>
+
+    </div><!-- /.pagina -->
+  </article>
+
+  <div class="marco">
+    <hr class="filete filete--acento">
+    <a class="siguiente" href="../niveis-de-consciencia/">
+      <span class="siguiente__n" aria-hidden="true">1</span>
+      <span>
+        <span class="versalita">Próxima peça</span>
+        <span class="siguiente__titulo">Níveis de consciência</span>
+      </span>
+    </a>
+    <footer class="pie-de-pagina">
+      <div>Bryan Growth — estrategista criativo</div>
+      <div>Escritos</div>
+    </footer>
+  </div>
+
+</div>
+</body>
+</html>
