@@ -1,4 +1,9 @@
 {
   "cleanUrls": true,
-  "trailingSlash": true
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/", "destination": "https://bryanorellana.clinikalsaas.com/", "permanent": true },
+    { "source": "/escritos/", "destination": "https://bryanorellana.clinikalsaas.com/escritos/", "permanent": true },
+    { "source": "/escritos/:slug/", "destination": "https://bryanorellana.clinikalsaas.com/escritos/:slug/", "permanent": true }
+  ]
 }
